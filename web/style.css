@@ -1,0 +1,531 @@
+/* =========================================================
+   AudioSense - Sayfa tasarımı (stil dosyası)
+   Renkler ve düzen orijinal tek dosyalık sürümden korunmuştur.
+   ========================================================= */
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0b1120;
+    color: #e5e7eb;
+}
+
+/* Sol menü + ana içerik yan yana */
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: #111827;
+    padding: 30px 20px;
+    border-right: 1px solid #273449;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #38bdf8;
+    margin-bottom: 40px;
+}
+
+.menu a {
+    display: block;
+    color: #9ca3af;
+    text-decoration: none;
+    padding: 14px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+}
+
+.menu a.active,
+.menu a:hover {
+    background: #1e293b;
+    color: #38bdf8;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+    padding: 40px;
+}
+
+header { margin-bottom: 35px; }
+
+header h1 {
+    margin: 0 0 10px;
+    font-size: 30px;
+}
+
+.subtitle, .muted { color: #9ca3af; }
+
+/* Sunucu bağlantı durumu rozeti */
+.status {
+    display: inline-block;
+    background: #1e293b;
+    color: #9ca3af;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.status.online  { background: #16352f; color: #6ee7b7; }
+.status.offline { background: #3b1d24; color: #fca5a5; }
+
+/* Kartları 2 sütunlu ızgaraya diz */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #111827;
+    border: 1px solid #273449;
+    border-radius: 16px;
+    padding: 24px;
+    min-width: 0;
+}
+
+/* İki sütunu birden kaplayan geniş kart */
+.card.wide { grid-column: 1 / -1; }
+
+.card h2 {
+    font-size: 19px;
+    margin-top: 0;
+}
+
+.upload-area {
+    border: 2px dashed #334155;
+    border-radius: 12px;
+    padding: 25px 15px;
+    text-align: center;
+    margin-top: 18px;
+}
+
+input[type="file"] {
+    display: block;
+    max-width: 100%;
+    margin: 15px auto;
+}
+
+audio {
+    width: 100%;
+    margin-top: 15px;
+}
+
+#waveform {
+    display: none;
+    width: 100%;
+    height: 100px;
+    margin-top: 15px;
+    background: #0b1120;
+    border-radius: 8px;
+}
+
+button {
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 18px;
+}
+
+button:hover { background: #0369a1; }
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.result {
+    font-size: 23px;
+    font-weight: bold;
+    margin: 18px 0 8px;
+    overflow-wrap: anywhere;
+}
+
+/* Güven skoru çubuğu */
+.bar {
+    height: 10px;
+    background: #1e293b;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    width: 0;
+    background: #38bdf8;
+    border-radius: 6px;
+    transition: width 0.5s;
+}
+
+/* Tüm olasılıklar listesi */
+.prob-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 55px;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.prob-row .bar-fill { background: #64748b; }
+.prob-row.top .bar-fill { background: #38bdf8; }
+.prob-row span:last-child { text-align: right; color: #9ca3af; }
+
+.metric {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #273449;
+}
+
+.metric span { color: #9ca3af; }
+
+.metric strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.history-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #273449;
+    overflow-wrap: anywhere;
+}
+
+.history-item p { margin: 4px 0 0; }
+
+/* Sahte veri uyarısı */
+.badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #3a2f12;
+    color: #fcd34d;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+footer {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+/* Tablet boyutu */
+@media (max-width: 800px) {
+    .sidebar {
+        width: 175px;
+        padding: 20px 12px;
+    }
+
+    main { padding: 24px 16px; }
+
+    .grid { grid-template-columns: 1fr; }
+
+    header h1 { font-size: 24px; }
+}
+
+/* Telefon boyutu */
+@media (max-width: 500px) {
+    .container { display: block; }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .logo { margin-bottom: 12px; }
+
+    .menu {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .menu a {
+        padding: 10px;
+        margin: 0 4px 4px 0;
+    }
+
+    main { padding: 20px 14px; }
+
+    .prob-row { grid-template-columns: 100px 1fr 45px; }
+}
+
+/* Frekans spektrumu çizim alanı */
+#spectrum {
+    width: 100%;
+    height: 180px;
+    margin: 10px 0;
+    background: #0b1120;
+    border-radius: 8px;
+}
+
+/* İstatistik kutucukları (3 tane yan yana) */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.stat {
+    background: #0b1120;
+    border: 1px solid #273449;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #38bdf8;
+    overflow-wrap: anywhere;
+}
+
+/* Telefonda kutucuklar alt alta dizilsin */
+@media (max-width: 500px) {
+    .stats-row { grid-template-columns: 1fr; }
+}
+
+/* İstatistik kutucukları (3 tane yan yana) */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.stat {
+    background: #0b1120;
+    border: 1px solid #273449;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #38bdf8;
+    overflow-wrap: anywhere;
+}
+
+/* Telefonda kutucuklar alt alta dizilsin */
+@media (max-width: 500px) {
+    .stats-row { grid-template-columns: 1fr; }
+}
+
+/* Güven seviyesi renkleri */
+.bar-fill.yuksek { background: #34d399; }   /* yeşil */
+.bar-fill.orta   { background: #fbbf24; }   /* sarı */
+.bar-fill.dusuk  { background: #f87171; }   /* kırmızı */
+
+/* Buton yüklenirken başında dönen simge */
+button.loading::before {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+    vertical-align: -2px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: don 0.8s linear infinite;
+}
+
+@keyframes don {
+    to { transform: rotate(360deg); }
+}
+
+/* İkincil buton (mikrofon): içi boş, kenarlıklı */
+button.secondary {
+    background: transparent;
+    border: 1px solid #0284c7;
+    color: #38bdf8;
+    margin-left: 8px;
+}
+
+button.secondary:hover { background: #0c2a3d; }
+
+/* Gizli sekme: .grid'in display:grid kuralını ezsin */
+.sekme[hidden] { display: none; }
+
+/* ---------- Giriş: "Nasıl çalışır" adımları ---------- */
+.adimlar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.adimlar span {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid #273449;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+.adimlar b {
+    color: #38bdf8;
+    margin-right: 4px;
+}
+
+/* ---------- Arka plandaki hareketli ses dalgası ---------- */
+#arkaPlanDalga {
+    position: absolute;       /* sadece sayfanın üst kısmında (giriş bölümünde) dursun */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 360px;
+    z-index: 0;
+    pointer-events: none;     /* tıklamaları engellemesin */
+}
+
+/* İçerik dalganın önünde dursun */
+.container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Kartlar hafif saydam olsun ki dalga arkadan belli belirsiz görünsün */
+.card, .sidebar {
+    background: rgba(17, 24, 39, 0.92);
+}
+
+/* ---------- Seslerin İngilizce adları ---------- */
+.en-buyuk {
+    font-size: 15px;
+    font-weight: normal;
+    color: #64748b;
+    margin-left: 8px;
+}
+
+.prob-row .en {
+    display: block;           /* Türkçe adın altına yeni satıra */
+    font-size: 11px;
+    color: #64748b;
+}
+/* ---------- Logo simgesi ---------- */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-simge {
+    width: 26px;
+    height: 26px;
+    fill: #38bdf8;            /* çubukların rengi */
+}
+
+/* ---------- Hakkında sekmesi ---------- */
+.hakkinda p,
+.hakkinda li {
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+.hakkinda ul {
+    padding-left: 18px;
+    margin: 0;
+}
+
+.hakkinda li {
+    margin-bottom: 8px;
+}
+
+/* ---------- Hazır örnek ses düğmeleri ---------- */
+.ornekler {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+button.ornek {
+    margin-top: 0;
+    padding: 6px 12px;
+    font-size: 13px;
+    background: #1e293b;
+    color: #e5e7eb;
+    border: 1px solid #334155;
+    border-radius: 20px;
+}
+
+button.ornek:hover { background: #273449; }
+
+.kucuk { font-size: 11px; }
+
+/* ---------- Dil seçimi (TR / EN) ---------- */
+.dil-secici {
+    display: flex;
+    gap: 4px;
+    margin: -24px 0 24px;
+}
+
+.dil-secici button {
+    margin-top: 0;
+    padding: 4px 10px;
+    font-size: 12px;
+    background: transparent;
+    color: #9ca3af;
+    border: 1px solid #334155;
+    border-radius: 6px;
+}
+
+.dil-secici button.secili {
+    background: #0284c7;
+    color: white;
+    border-color: #0284c7;
+}
+
+@media (max-width: 500px) {
+    .dil-secici { margin: 0 0 10px; }
+}
+
+/* ---------- Şık dosya seçme düğmesi ve sürükle-bırak ---------- */
+.dosya-dugme {
+    display: inline-block;
+    margin: 12px 0 6px;
+    padding: 10px 18px;
+    background: #1e293b;
+    color: #e5e7eb;
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.dosya-dugme:hover { background: #0c2a3d; }
+
+/* Tarayıcının kendi dosya kutusunu gizle (yukarıdaki display:block kuralını ezsin) */
+input[type="file"][hidden] { display: none; }
+
+/* Dosya alanın üzerine sürüklenirken alanı vurgula */
+.upload-area.surukleniyor {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.06);
+}

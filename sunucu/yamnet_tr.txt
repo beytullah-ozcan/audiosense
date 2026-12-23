@@ -1,0 +1,521 @@
+Konuşma
+Çocuk konuşması
+Sohbet
+Anlatım, monolog
+Agulama
+Yapay konuşma (sentezleyici)
+Bağırma
+Gürleme
+Sevinç çığlığı
+Haykırma
+Bağıran çocuklar
+Çığlık
+Fısıldama
+Gülme
+Bebek gülmesi
+Kıkırdama
+Kıs kıs gülme
+Kahkaha
+Hafif gülme
+Ağlama, hıçkırma
+Bebek ağlaması
+Sızlanma
+İnleme, feryat
+İç çekme
+Şarkı söyleme
+Koro
+Yodel
+İlahi okuma
+Mantra
+Çocuk şarkısı
+Yapay şarkı sesi
+Rap
+Mırıldanma
+İnilti
+Homurdanma
+Islık çalma
+Nefes alma
+Hırıltılı nefes
+Horlama
+Soluk soluğa kalma
+Nefes nefese kalma
+Burundan solunma
+Öksürük
+Boğaz temizleme
+Hapşırma
+Burun çekme
+Koşma
+Ayak sürüme
+Yürüme, ayak sesi
+Çiğneme
+Isırma
+Gargara
+Mide guruldaması
+Geğirme
+Hıçkırık
+Gaz çıkarma
+El sesi (alkış, şaklatma)
+Parmak şıklatma
+Alkışlama
+Kalp sesi
+Kalp üfürümü
+Tezahürat
+Alkış
+Gevezelik
+Kalabalık
+Uğultu, konuşma gürültüsü
+Oynayan çocuklar
+Hayvan
+Evcil hayvan
+Köpek
+Köpek havlaması
+Kesik havlama
+Uluma
+Hav hav
+Hırlama
+Köpek sızlanması
+Kedi
+Mırlama
+Miyavlama
+Tıslama
+Kedi bağırması
+Çiftlik hayvanı
+At
+Nal sesi
+At kişnemesi
+Sığır
+Böğürme
+İnek çanı
+Domuz
+Domuz homurtusu
+Keçi
+Meleme
+Koyun
+Kümes hayvanı
+Tavuk, horoz
+Gıdaklama
+Horoz ötüşü
+Hindi
+Hindi sesi
+Ördek
+Vak vak
+Kaz
+Kaz sesi
+Vahşi hayvan
+Büyük kedi (aslan, kaplan)
+Kükreme
+Kuş
+Kuş sesi, kuş ötüşü
+Cıvıldama
+Kuş çığlığı
+Güvercin
+Güvercin sesi
+Karga
+Gaklama
+Baykuş
+Baykuş ötüşü
+Kanat çırpma
+Köpek, kurt (köpekgiller)
+Kemirgen (fare, sıçan)
+Fare
+Tıpırtı
+Böcek
+Cırcır böceği
+Sivrisinek
+Karasinek
+Vızıltı
+Arı, eşek arısı
+Kurbağa
+Vraklama
+Yılan
+Çıngırak sesi
+Balina sesi
+Müzik
+Müzik aleti
+Telli çalgı (mızraplı)
+Gitar
+Elektro gitar
+Bas gitar
+Akustik gitar
+Steel gitar
+Gitar tapping
+Gitar tıngırdatma
+Banjo
+Sitar
+Mandolin
+Kanun (zither)
+Ukulele
+Klavyeli çalgı
+Piyano
+Elektrikli piyano
+Org
+Elektronik org
+Hammond org
+Sentezleyici (synthesizer)
+Örnekleyici (sampler)
+Klavsen
+Vurmalı çalgı
+Davul seti
+Ritim makinesi
+Davul
+Trampet
+Trampet kenarı vuruşu
+Davul rulosu
+Bas davul
+Timpani
+Tabla
+Zil (cymbal)
+Hi-hat
+Tahta blok
+Tef
+Çıngırak (çalgı)
+Marakas
+Gong
+Boru çanlar
+Tokmaklı vurmalı çalgı
+Marimba, ksilofon
+Glockenspiel
+Vibrafon
+Steelpan
+Orkestra
+Bakır üflemeli çalgı
+Korno
+Trompet
+Trombon
+Yaylı çalgı
+Yaylı çalgılar grubu
+Keman
+Pizzicato
+Çello
+Kontrbas
+Tahta üflemeli çalgı
+Flüt
+Saksafon
+Klarnet
+Arp
+Zil
+Kilise çanı
+Çıngıraklı zil
+Bisiklet zili
+Diyapazon
+Çan sesi
+Rüzgâr çanı
+Çan dizisi çalma
+Mızıka
+Akordeon
+Gayda
+Didgeridoo
+Şofar
+Theremin
+Tibet çanağı
+Scratch (DJ tekniği)
+Pop müzik
+Hip hop müzik
+Beatbox
+Rock müzik
+Heavy metal
+Punk rock
+Grunge
+Progresif rock
+Rock and roll
+Psikedelik rock
+Rhythm and blues
+Soul müzik
+Reggae
+Country müzik
+Swing müzik
+Bluegrass
+Funk
+Halk müziği
+Orta Doğu müziği
+Caz
+Disko
+Klasik müzik
+Opera
+Elektronik müzik
+House müzik
+Tekno
+Dubstep
+Drum and bass
+Elektronika
+Elektronik dans müziği
+Ambiyans müzik
+Trance müzik
+Latin Amerika müziği
+Salsa müziği
+Flamenko
+Blues
+Çocuk müziği
+New-age müzik
+Vokal müzik
+A capella
+Afrika müziği
+Afrobeat
+Hristiyan müziği
+Gospel müziği
+Asya müziği
+Karnatik müzik
+Bollywood müziği
+Ska
+Geleneksel müzik
+Bağımsız müzik
+Şarkı
+Fon müziği
+Tema müziği
+Reklam müziği (jingle)
+Film müziği
+Ninni
+Video oyunu müziği
+Noel müziği
+Dans müziği
+Düğün müziği
+Neşeli müzik
+Hüzünlü müzik
+Yumuşak müzik
+Heyecanlı müzik
+Öfkeli müzik
+Korkutucu müzik
+Rüzgâr
+Hışırdayan yapraklar
+Rüzgâr gürültüsü (mikrofon)
+Fırtına
+Gök gürültüsü
+Su
+Yağmur
+Yağmur damlası
+Yüzeye düşen yağmur
+Dere
+Şelale
+Okyanus
+Dalgalar
+Buhar
+Fokurdama
+Ateş
+Çıtırtı
+Taşıt
+Tekne, deniz taşıtı
+Yelkenli
+Kayık, kano
+Sürat teknesi
+Gemi
+Motorlu araç
+Araba
+Araba kornası
+Kısa korna
+Araba alarmı
+Elektrikli cam
+Patinaj
+Lastik sesi
+Geçen araba
+Yarış arabası
+Kamyon
+Havalı fren
+Kamyon kornası
+Geri vites uyarısı
+Dondurma arabası
+Otobüs
+Acil durum aracı
+Polis sireni
+Ambulans sireni
+İtfaiye sireni
+Motosiklet
+Trafik gürültüsü
+Raylı taşıma
+Tren
+Tren düdüğü
+Tren kornası
+Tren vagonu
+Tren tekerleği gıcırtısı
+Metro
+Hava taşıtı
+Uçak motoru
+Jet motoru
+Pervane
+Helikopter
+Uçak
+Bisiklet
+Kaykay
+Motor
+Küçük motor (yüksek frekans)
+Dişçi matkabı
+Çim biçme makinesi
+Motorlu testere
+Orta motor (orta frekans)
+Ağır motor (düşük frekans)
+Motor vuruntusu
+Motorun çalışması
+Rölanti
+Gaz verme
+Kapı
+Kapı zili
+Ding-dong
+Sürgülü kapı
+Kapı çarpması
+Kapı çalma
+Hafif vurma
+Gıcırdama
+Dolap açma / kapama
+Çekmece açma / kapama
+Tabak, tencere
+Çatal bıçak
+Doğrama (yemek)
+Kızartma (yemek)
+Mikrodalga fırın
+Blender
+Musluk
+Lavabo (doldurma / yıkama)
+Küvet (doldurma / yıkama)
+Saç kurutma makinesi
+Sifon
+Diş fırçası
+Elektrikli diş fırçası
+Elektrik süpürgesi
+Fermuar
+Anahtar şıngırtısı
+Düşen bozuk para
+Makas
+Tıraş makinesi
+Kart karıştırma
+Klavye ile yazma
+Daktilo
+Bilgisayar klavyesi
+Yazı yazma
+Alarm
+Telefon
+Telefon zili
+Zil sesi
+Telefon tuşlama
+Çevir sesi
+Meşgul sesi
+Çalar saat
+Siren
+Sivil savunma sireni
+Buzzer
+Duman alarmı
+Yangın alarmı
+Sis düdüğü
+Düdük
+Buhar düdüğü
+Mekanizma
+Cırcır mekanizması
+Saat
+Tik
+Tik-tak
+Dişliler
+Makaralar
+Dikiş makinesi
+Vantilatör
+Klima
+Yazar kasa
+Yazıcı
+Fotoğraf makinesi
+DSLR fotoğraf makinesi
+Aletler
+Çekiç
+Kırıcı (hilti)
+Testereyle kesme
+Eğeleme
+Zımparalama
+Elektrikli alet
+Matkap
+Patlama
+Silah sesi
+Makineli tüfek
+Yaylım ateşi
+Top atışı
+Kapsüllü tabanca
+Havai fişek
+Kestane fişeği
+Patlama sesi (pat)
+Püskürme
+Gümbürtü
+Tahta
+Odun kesme
+Kıymık
+Çatırtı
+Cam
+Cam tınlaması
+Cam kırılması
+Sıvı
+Su sıçraması
+Çalkalanma
+Vıcıklama
+Damlama
+Dökme
+Şırıldama
+Fışkırma
+Doldurma (sıvı)
+Püskürtme
+Pompalama (sıvı)
+Karıştırma
+Kaynama
+Sonar
+Ok
+Vınlama, hışırtı
+Güm sesi
+Tok vuruş
+Elektronik akort aleti
+Efekt cihazı
+Koro efekti
+Basketbol topu sekmesi
+Bang sesi
+Tokat
+Sert vuruş
+Çarpma, kaza
+Kırılma
+Zıplama
+Kırbaç
+Çırpınma
+Tırmalama
+Kazıma
+Sürtme
+Yuvarlanma
+Ezme
+Buruşturma
+Yırtma
+Bip sesi
+Ping sesi
+Ding sesi
+Çınlama
+Ciyaklama
+Gıcırtı
+Hışırtı
+Vızıldama (makine)
+Takırtı
+Cızırdama
+Tıklama
+Tıkırtı
+Gürültü (gümbürtü)
+Lıkırtı
+Şıngırtı
+Uğultu (hum)
+Vınlama
+Boing sesi
+Çıtırdama
+Sessizlik
+Sinüs dalgası
+Harmonik
+Frekans süpürme sesi
+Ses efekti
+Darbe sinyali
+Kapalı küçük oda
+Kapalı büyük salon
+Kapalı kamusal alan
+Dış ortam (kentsel)
+Dış ortam (kırsal, doğal)
+Yankılanma
+Eko
+Gürültü
+Çevresel gürültü
+Parazit
+Şebeke uğultusu
+Bozulma (distorsiyon)
+Yan ton
+Kakofoni
+Beyaz gürültü
+Pembe gürültü
+Zonklama
+Titreşim
+Televizyon
+Radyo
+Saha kaydı

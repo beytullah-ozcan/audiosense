@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="tr" translate="no">
+<head>
+        <!-- Tarayıcının otomatik çevirisini kapat: dili kendi TR / EN düğmemiz yönetiyor -->
+    <meta name="google" content="notranslate">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AudioSense | Ortam Sesi Tanıma</title>
+    <!-- Tasarım ayrı dosyada -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<!-- Arka planda yavaşça dalgalanan, soluk ses dalgası -->
+<canvas id="arkaPlanDalga"></canvas>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <!-- Logo: 5 çubuktan oluşan ses dalgası simgesi -->
+            <svg class="logo-simge" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2"  y="9"  width="3" height="6"  rx="1.5"></rect>
+                <rect x="7"  y="5"  width="3" height="14" rx="1.5"></rect>
+                <rect x="12" y="2"  width="3" height="20" rx="1.5"></rect>
+                <rect x="17" y="7"  width="3" height="10" rx="1.5"></rect>
+            </svg>
+            AudioSense
+        </div>
+                <!-- Dil seçimi: Türkçe / İngilizce -->
+        <div class="dil-secici">
+            <button data-dil="tr" class="secili">TR</button>
+            <button data-dil="en">EN</button>
+        </div>
+
+        <!-- Sekmeler: tıklanınca ilgili bölüm görünür, diğerleri gizlenir -->
+        <nav class="menu">
+            <a href="#" data-sekme="sekmeAnaliz" class="active">🎙️ Ses Analizi</a>
+            <a href="#" data-sekme="sekmeGecmis">🕒 Geçmiş ve İstatistikler</a>
+            <a href="#" data-sekme="sekmeHakkinda">ℹ️ Hakkında</a>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <h1>Ortamdaki sesleri dinler, yapay zekâ ile tanır.</h1>
+            <p class="subtitle">
+                Bir ses dosyası yükleyin ya da mikrofonla 5 saniye dinletin. Sistem sesi iki yapay zekâ
+                modeliyle analiz eder; sonucu, güven skorunu ve frekans spektrumunu gösterir.
+            </p>
+
+            <!-- Nasıl çalışır: 4 kısa adım -->
+            <div class="adimlar">
+                <span><b>1</b> Sesi al</span>
+                <span><b>2</b> Parmak izini çıkar (YAMNet)</span>
+                <span><b>3</b> İki model karar versin</span>
+                <span><b>4</b> Sonucu göster</span>
+            </div>
+
+            <span class="status" id="serverStatus">● Sunucu kontrol ediliyor...</span>
+        </header>
+
+        <!-- ============ SEKME 1: SES ANALİZİ ============ -->
+        <div class="grid sekme" id="sekmeAnaliz">
+
+            <!-- 1) Ses yükleme -->
+            <section class="card" id="analysis">
+                <h2>🎙️ Ses Analizi</h2>
+                <p class="muted">Analiz etmek istediğiniz ses dosyasını seçin.</p>
+
+                <div class="upload-area">
+                    <p>Ses dosyanızı seçin ya da buraya sürükleyip bırakın.</p>
+                    <!-- Tarayıcının sade dosya kutusunu gizleyip yerine şık bir düğme koyuyoruz.
+                         label, for="audioFile" sayesinde tıklanınca gizli kutuyu açar. -->
+                    <input type="file" id="audioFile" accept="audio/*" hidden>
+                    <label for="audioFile" class="dosya-dugme">📁 Dosya Seç</label>
+
+                    <p class="muted" id="fileInfo">Henüz dosya seçilmedi.</p>
+                    <audio id="audioPlayer" controls hidden></audio>
+                    <canvas id="waveform" width="600" height="100"></canvas>
+                    <p class="muted" id="waveformInfo"></p>
+                </div>
+
+                <button id="analyzeButton">Sesi Analiz Et</button>
+                <button id="micButton" class="secondary">🎤 5 Saniye Dinle</button>
+                <p class="muted" id="message">Analiz için bir ses dosyası seçin.</p>
+                
+                <!-- Hazır örnek sesler: tıklayınca o ses analiz edilir -->
+                <div class="ornekler">
+                    <span class="muted">Hazır örnek sesler:</span>
+                    <button class="ornek" data-dosya="kopek.wav">🐕 Köpek</button>
+                    <button class="ornek" data-dosya="siren.wav">🚨 Siren</button>
+                    <button class="ornek" data-dosya="yagmur.wav">🌧️ Yağmur</button>
+                    <button class="ornek" data-dosya="bebek.wav">👶 Bebek ağlaması</button>
+                </div>
+                <p class="muted kucuk">Örnek sesler ESC-50 veri setinden alınmıştır (K. J. Piczak, CC BY-NC 3.0).</p>
+
+            </section>
+
+            <!-- 2) Yapay zekâ sonucu (sunucudan gelir) -->
+            <section class="card" id="results">
+                <h2>🔎 Sınıflandırma Sonucu</h2>
+                <p class="muted">Yapay zekâ modelinin tahmini</p>
+
+                <div class="result" id="soundResult">Henüz sonuç yok</div>
+                <div class="bar"><div class="bar-fill" id="confidenceBar"></div></div>
+                <p class="muted" id="confidence">Güven skoru: Hesaplanmadı</p>
+
+                <div class="metric">
+                    <span>Kararı veren model</span>
+                    <strong id="customResult">—</strong>
+                </div>
+                <div class="metric">
+                    <span>Baskın frekans</span>
+                    <strong id="dominantFreq">—</strong>
+                </div>
+                <div class="metric">
+                    <span>Analiz zamanı</span>
+                    <strong id="resultTime">—</strong>
+                </div>
+
+                <h3 class="muted" style="font-size:15px; margin-top:20px;">Ayrıntılı olasılıklar (YAMNet)</h3>
+                <div id="probList"><p class="muted">—</p></div>
+            </section>
+
+            <!-- 3) Frekans spektrumu (tarayıcıda, gerçek dosyadan hesaplanır) -->
+            <section class="card" id="spectrumCard">
+                <h2>🎚️ Frekans Spektrumu</h2>
+                <p class="muted">Sesin hangi frekanslarda yoğunlaştığını gösterir (Fourier dönüşümü ile hesaplanır).</p>
+                <canvas id="spectrum" width="800" height="320"></canvas>
+                <div class="metric"><span>Ölçülen baskın frekans</span><strong id="realPeakFreq">—</strong></div>
+            </section>
+
+            <!-- 4) Sinyal ölçümleri (tarayıcıda, gerçek dosyadan hesaplanır) -->
+            <section class="card">
+                <h2>📈 Sinyal Analiz Sonuçları</h2>
+                <div class="metric"><span>Süre</span><strong id="duration">—</strong></div>
+                <div class="metric"><span>Örnekleme frekansı</span><strong id="sampleRate">—</strong></div>
+                <div class="metric"><span>Kanal sayısı</span><strong id="channels">—</strong></div>
+                <div class="metric"><span>RMS genliği</span><strong id="rms">—</strong></div>
+                <div class="metric"><span>Tepe genliği</span><strong id="peak">—</strong></div>
+                <div class="metric"><span>Tepe seviyesi</span><strong id="peakDb">—</strong></div>
+            </section>
+
+            <!-- 5) Dosya bilgileri (tarayıcıda hesaplanır) -->
+            <section class="card wide">
+                <h2>📊 Dosya Bilgileri</h2>
+                <div class="metric"><span>Dosya adı</span><strong id="audioName">—</strong></div>
+                <div class="metric"><span>Dosya boyutu</span><strong id="audioSize">—</strong></div>
+                <div class="metric"><span>Format</span><strong id="audioType">—</strong></div>
+            </section>
+        </div>
+
+        <!-- ============ SEKME 2: GEÇMİŞ VE İSTATİSTİKLER ============ -->
+        <div class="grid sekme" id="sekmeGecmis" hidden>
+
+            <!-- 6) İstatistikler (geçmişten hesaplanır) -->
+            <section class="card wide" id="statsCard">
+                <h2>📋 İstatistikler</h2>
+                <div class="stats-row">
+                    <div class="stat">
+                        <span class="stat-value" id="statTotal">0</span>
+                        <span class="muted">Toplam analiz</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="statAvg">—</span>
+                        <span class="muted">Ortalama güven</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="statLast">—</span>
+                        <span class="muted">En son duyulan</span>
+                    </div>
+                </div>
+                <h3 class="muted" style="font-size:15px;">En sık duyulan sesler</h3>
+                <div id="topSounds"><p class="muted">Henüz veri yok.</p></div>
+            </section>
+
+            <!-- 7) Geçmiş (sunucudan, veritabanından gelir) -->
+            <section class="card wide" id="history">
+                <h2>🕒 Analiz Geçmişi</h2>
+                <div id="historyList">
+                    <p class="muted">Henüz analiz kaydı bulunmuyor.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============ SEKME 3: HAKKINDA ============ -->
+        <div class="grid sekme" id="sekmeHakkinda" hidden>
+
+            <section class="card wide hakkinda">
+                <h2>🎯 Projenin Amacı</h2>
+                <p>
+                    AudioSense, ortamdaki sesleri (köpek havlaması, siren, korna, bebek ağlaması, konuşma vb.)
+                    yapay zekâ ile tanıyan ve sonuçları web arayüzünde ayrıntılı biçimde gösteren bir sistemdir.
+                    Ses bir dosyadan ya da doğrudan mikrofondan alınabilir. Sistem sesin ne olduğunu, ne kadar emin
+                    olduğunu, frekans spektrumunu ve sinyal ölçümlerini gösterir; tüm analizleri geçmişte saklar.
+                </p>
+            </section>
+
+            <section class="card hakkinda">
+                <h2>🧠 Kullanılan Modeller</h2>
+                <ul>
+                    <li><b>YAMNet (Google):</b> Milyonlarca ses kaydıyla önceden eğitilmiş, 521 ses türünü tanıyan
+                        derin öğrenme modeli. Geniş kapsam sağlar.</li>
+                    <li><b>Uzman model (ESC-50):</b> YAMNet'in çıkardığı ses "parmak izleri" üzerine, ESC-50 veri
+                        setindeki 2000 kayıtla tarafımızca eğitilen sınıflandırıcı (transfer öğrenme).
+                        5 katlı çapraz doğrulamada <b>%82,6</b> doğruluk.</li>
+                    <li><b>Birleştirme kuralı:</b> Uzman model hem %80'den emin hem de YAMNet'ten daha eminse
+                        onun kararı, değilse YAMNet'in kararı geçerlidir.</li>
+                </ul>
+            </section>
+
+            <section class="card hakkinda">
+                <h2>🛠️ Kullanılan Teknolojiler</h2>
+                <ul>
+                    <li><b>Arka yüz:</b> Python, FastAPI, SQLite</li>
+                    <li><b>Yapay zekâ:</b> TensorFlow Lite (YAMNet), scikit-learn</li>
+                    <li><b>Ön yüz:</b> HTML, CSS, JavaScript, Web Audio API</li>
+                    <li><b>Sinyal işleme:</b> Ayrık Fourier Dönüşümü (DFT), Hann penceresi, RMS / dBFS ölçümü</li>
+                </ul>
+            </section>
+
+            <section class="card hakkinda">
+                <h2>👤 Hazırlayan</h2>
+                <ul>
+                    <li><b>Öğrenci:</b> Beytullah ÖZCAN</li>
+                    <li><b>Bölüm:</b> Elektrik-Elektronik Mühendisliği </li>
+                    <li><b>Üniversite:</b> İzmir Katip Çelebi Üniversitesi</li>
+                    <li><b>Danışman:</b> Doç. Dr. Mehmet Erdal Özbek</li>
+                </ul>
+                <p class="muted">Bitirme Projesi · 2026–2027</p>
+            </section>
+
+            <section class="card hakkinda">
+                <h2>📚 Kaynaklar ve Lisanslar</h2>
+                <ul>
+                    <li>YAMNet – Google, TensorFlow Hub (Apache 2.0 lisansı)</li>
+                    <li>ESC-50 veri seti – K. J. Piczak, 2015 (CC BY-NC 3.0 lisansı)</li>
+                    <li>Geliştirme sürecinde Claude (Anthropic) yapay zekâ asistanından destek alınmıştır.</li>
+                </ul>
+            </section>
+        </div>
+
+        <footer>
+            Ortam Sesi Tanıma · Bitirme Projesi · Web Arayüzü
+        </footer>
+    </main>
+</div>
+
+<!-- Sayfanın davranışı (JavaScript) ayrı dosyada -->
+ <script src="ceviri.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
